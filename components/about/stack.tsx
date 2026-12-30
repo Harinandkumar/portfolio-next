@@ -11,33 +11,20 @@ type Chip = {
 };
 
 const CHIPS: Chip[] = [
+  { label: "Python", slug: "python", className: "bg-[#3776AB] text-white" },
+  { label: "Django", slug: "django", className: "bg-[#0C4B33] text-white" },
   {
-    label: "Figma",
-    slug: "figma",
-    className: "bg-[#1f1f1f] text-white",
-    iconUrl: "https://svgl.app/library/figma.svg",
+    label: "JavaScript",
+    slug: "javascript",
+    className: "bg-[#F7DF1E] text-[#0a0a0a]",
   },
   { label: "React", slug: "react", className: "bg-[#1FB6CB] text-white" },
-  { label: "Next.js", slug: "nextdotjs", className: "bg-[#1f1f1f] text-white" },
-  {
-    label: "TypeScript",
-    slug: "typescript",
-    className: "bg-[#2F74C0] text-white",
-  },
-  {
-    label: "shadcn/ui",
-    slug: "shadcnui",
-    className: "bg-[#5b54ff] text-white",
-  },
-  { label: "Cursor", slug: "cursor", className: "bg-[#111111] text-white" },
-  { label: "GSAP", slug: "gsap", className: "bg-[#0AE448] text-[#0a0a0a]" },
+  { label: "Node.js", slug: "nodedotjs", className: "bg-[#5FA04E] text-white" },
+  { label: "Express", slug: "express", className: "bg-[#1f1f1f] text-white" },
+  { label: "PostgreSQL", slug: "postgresql", className: "bg-[#4169E1] text-white" },
+  { label: "MongoDB", slug: "mongodb", className: "bg-[#47A248] text-white" },
+  { label: "Git", slug: "git", className: "bg-[#F05032] text-white" },
   { label: "GitHub", slug: "github", className: "bg-[#181717] text-white" },
-  { label: "Vercel", slug: "vercel", className: "bg-[#0a0a0a] text-white" },
-  {
-    label: "Tailwind CSS",
-    slug: "tailwindcss",
-    className: "bg-[#2BBCF5] text-white",
-  },
 ];
 
 const CHIP_RADIUS = 14;
