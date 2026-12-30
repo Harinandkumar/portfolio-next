@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ArrowUpRight,
   Bot,
   Compass,
   Layers,
@@ -12,6 +13,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
+import { Magnetic } from "@/components/ui/magnetic";
+import { Reveal } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/projects/tilt-card";
 
 /**
  * Project imagery below is mockup-only. All visuals are sourced from
@@ -173,16 +177,22 @@ export function Projects({
 
         {viewMoreVisible ? (
           <div className="mt-12 flex justify-center sm:mt-16">
-            <Link
-              href="/projects"
-              className="border-foreground/8 focus-visible:outline-ring group bg-background text-foreground hover:bg-foreground/5 inline-flex cursor-pointer items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
-            >
-              View all projects
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+            <Magnetic>
+              <Link
+                href="/projects"
+                className="border-foreground/8 focus-visible:outline-ring group bg-background text-foreground relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
+              >
+                <span
+                  aria-hidden="true"
+                  className="bg-foreground/6 absolute inset-0 origin-bottom scale-y-0 rounded-[inherit] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100"
+                />
+                <span className="relative">View all projects</span>
+                <ArrowRight
+                  className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </Magnetic>
           </div>
         ) : null}
       </div>
@@ -199,52 +209,62 @@ function ProjectCard({
 }): ReactNode {
   const Icon = project.icon;
   return (
-    <FadeIn
-      delay={Math.min(index * 0.06, 0.3)}
+    <Reveal
+      delay={Math.min(index * 0.05, 0.25)}
       className="mb-6 break-inside-avoid md:mb-7"
     >
-      <a
-        href={project.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group/project border-foreground/8 bg-background flex translate-y-0 cursor-pointer flex-col gap-4 rounded-3xl border p-3 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[translate,box-shadow,border-color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--foreground)_14%,transparent)] hover:shadow-[0_10px_20px_-8px_rgb(0_0_0/0.12),0_4px_8px_-4px_rgb(0_0_0/0.08)] sm:p-3.5 dark:shadow-[0_1px_2px_rgb(0_0_0/0.4)] dark:hover:shadow-[0_10px_24px_-8px_rgb(0_0_0/0.6),0_4px_8px_-4px_rgb(0_0_0/0.4)]">
-        <header className="flex items-center gap-2.5 px-1 pt-2">
-          <span className="border-foreground/10 bg-background inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border">
-            <Icon className="text-foreground h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-          <span className="text-foreground text-sm font-medium tracking-tight">
-            {project.iconLabel}
-          </span>
-        </header>
-
-        <div
-          className={`ring-foreground/5 bg-foreground/5 relative w-full overflow-hidden rounded-2xl ring-1 ${project.imageClass}`}
+      <TiltCard>
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group/project border-foreground/8 bg-background flex translate-y-0 cursor-pointer flex-col gap-4 rounded-3xl border p-3 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[translate,box-shadow,border-color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--foreground)_14%,transparent)] hover:shadow-[0_10px_20px_-8px_rgb(0_0_0/0.12),0_4px_8px_-4px_rgb(0_0_0/0.08)] sm:p-3.5 dark:shadow-[0_1px_2px_rgb(0_0_0/0.4)] dark:hover:shadow-[0_10px_24px_-8px_rgb(0_0_0/0.6),0_4px_8px_-4px_rgb(0_0_0/0.4)]"
         >
-          <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover/project:scale-[1.06]">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-              className="object-cover"
-              priority={index < 2}
+          <header className="flex items-center gap-2.5 px-1 pt-2">
+            <span className="border-foreground/10 bg-background inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border">
+              <Icon
+                className="text-foreground h-3.5 w-3.5"
+                aria-hidden="true"
+              />
+            </span>
+            <span className="text-foreground text-sm font-medium tracking-tight">
+              {project.iconLabel}
+            </span>
+            <ArrowUpRight
+              className="text-foreground/30 group-hover/project:text-foreground/70 ml-auto h-4 w-4 translate-y-0.5 transition-[translate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/project:-translate-y-0.5"
+              aria-hidden="true"
             />
+          </header>
+
+          <div
+            className={`ring-foreground/5 bg-foreground/5 relative w-full overflow-hidden rounded-2xl ring-1 ${project.imageClass}`}
+          >
+            <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover/project:scale-[1.08]">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+                className="object-cover"
+                priority={index < 2}
+              />
+            </div>
           </div>
-        </div>
 
-        <div className="flex flex-col gap-2.5 px-1 pb-1">
-          <h3 className="text-foreground text-[20px] leading-[1.2] font-medium tracking-tight sm:text-[22px]">
-            {project.title}
-          </h3>
-          <p className="text-foreground/65 text-[14px] leading-normal tracking-tight sm:text-[15px]">
-            {project.description}
+          <div className="flex flex-col gap-2.5 px-1 pb-1">
+            <h3 className="text-foreground text-[20px] leading-[1.2] font-medium tracking-tight sm:text-[22px]">
+              {project.title}
+            </h3>
+            <p className="text-foreground/65 text-[14px] leading-normal tracking-tight sm:text-[15px]">
+              {project.description}
+            </p>
+          </div>
+
+          <p className="text-foreground/50 px-1 pb-2 text-[12px] tracking-tight">
+            {project.meta}
           </p>
-        </div>
-
-        <p className="text-foreground/50 px-1 pb-2 text-[12px] tracking-tight">
-          {project.meta}
-        </p>
-      </a>
-    </FadeIn>
+        </a>
+      </TiltCard>
+    </Reveal>
   );
 }

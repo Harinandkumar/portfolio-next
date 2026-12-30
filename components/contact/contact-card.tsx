@@ -4,13 +4,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ContactCardCtas } from "./contact-card-ctas";
-import { FadeIn } from "@/components/ui/motion-primitives";
+import { Reveal } from "@/components/ui/reveal";
 import { ShaderFlow } from "../shaders/shader-flow";
 
 export function ContactCard(): ReactNode {
   return (
     <section className="mx-auto my-12 w-full max-w-275 px-6 sm:my-20 sm:px-10">
-      <FadeIn>
+      <Reveal>
         <div className="border-foreground/8 bg-background relative w-full overflow-hidden rounded-4xl border p-1.5 shadow-sm">
           <div className="relative w-full overflow-hidden rounded-[1.6rem]">
             <div
@@ -27,8 +27,8 @@ export function ContactCard(): ReactNode {
                 </h2>
                 <p className="text-foreground/65 mb-6 max-w-[29ch] text-[18px] leading-[1.4] tracking-tight sm:text-[22px]">
                   Open to developer roles and freelance work. If you have a
-                  product that needs building, or a team that needs another
-                  pair of hands, write to me.
+                  product that needs building, or a team that needs another pair
+                  of hands, write to me.
                 </p>
                 <ContactCardCtas />
               </div>
@@ -51,11 +51,19 @@ export function ContactCard(): ReactNode {
                     lucideIcon={Github}
                   />
                 </div>
-                <div className="flex flex-col items-center gap-1 text-center">
-                  <p className="text-foreground/70 text-[13px] tracking-tight">
-                    2026 &copy; Harinand Kumar
+                <div className="flex flex-col items-center gap-1.5 text-center">
+                  <p className="text-foreground text-[15px] font-medium tracking-tight">
+                    <span className="text-foreground/55">&copy; 2026 </span>
+                    <a
+                      href="https://github.com/Harinandkumar"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="focus-visible:outline-ring decoration-foreground/30 hover:decoration-foreground/70 underline decoration-1 underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
+                    >
+                      Harinand Kumar
+                    </a>
                   </p>
-                  <p className="text-foreground/45 text-[12px] tracking-tight">
+                  <p className="text-foreground/35 text-[11px] tracking-tight">
                     Template by React Bits Pro
                   </p>
                 </div>
@@ -63,7 +71,7 @@ export function ContactCard(): ReactNode {
             </div>
           </div>
         </div>
-      </FadeIn>
+      </Reveal>
     </section>
   );
 }

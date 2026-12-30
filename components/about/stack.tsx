@@ -16,7 +16,11 @@ const CHIPS: Chip[] = [
   },
   { label: "React", slug: "react", className: "bg-[#1FB6CB] text-white" },
   { label: "Node.js", slug: "nodedotjs", className: "bg-[#5FA04E] text-white" },
-  { label: "PostgreSQL", slug: "postgresql", className: "bg-[#4169E1] text-white" },
+  {
+    label: "PostgreSQL",
+    slug: "postgresql",
+    className: "bg-[#4169E1] text-white",
+  },
   { label: "MongoDB", slug: "mongodb", className: "bg-[#47A248] text-white" },
   { label: "Git", slug: "git", className: "bg-[#F05032] text-white" },
   { label: "GitHub", slug: "github", className: "bg-[#181717] text-white" },
@@ -31,10 +35,22 @@ export function Stack(): ReactNode {
         Stack
       </h3>
       <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 rounded-4xl border p-3 sm:p-4">
-        <div className="flex flex-wrap gap-2">
-          {CHIPS.map((chip) => (
-            <ChipPill key={chip.label} chip={chip} />
-          ))}
+        <div className="marquee-shell relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
+          <div className="marquee-track flex w-max items-center">
+            <div className="flex items-center gap-2 pr-2">
+              {CHIPS.map((chip) => (
+                <ChipPill key={chip.label} chip={chip} />
+              ))}
+            </div>
+            <div
+              className="marquee-dup flex items-center gap-2 pr-2"
+              aria-hidden="true"
+            >
+              {CHIPS.map((chip) => (
+                <ChipPill key={`dup-${chip.label}`} chip={chip} />
+              ))}
+            </div>
+          </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {PRACTICE.map((item) => (
