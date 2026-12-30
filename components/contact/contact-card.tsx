@@ -63,9 +63,7 @@ export function ContactCard(): ReactNode {
                       Harinand Kumar
                     </a>
                   </p>
-                  <p className="text-foreground/35 text-[11px] tracking-tight">
-                    Template by React Bits Pro
-                  </p>
+
                 </div>
               </div>
             </div>

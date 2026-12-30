@@ -23,7 +23,7 @@ export function HeroPortrait(): ReactNode {
       <div className="border-foreground/8 bg-background relative aspect-square w-full overflow-hidden rounded-4xl border p-1.5 shadow-sm transition-shadow duration-500 hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)]">
         <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
           <Image
-            src="/harinand-hero.jpg"
+            src="/harinand-avatar.png"
             alt="Harinand Kumar"
             fill
             priority

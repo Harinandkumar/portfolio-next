@@ -25,7 +25,7 @@ const PHOTOS: Polaroid[] = [
   { id: "devpassport", rotate: 7, src: "/projects/devpassport.png", alt: "DevPassport" },
   { id: "c3", rotate: -6, src: "/projects/c3community.png", alt: "C3 Community" },
   { id: "tapri", rotate: 5, src: "/projects/tapri.png", alt: "Tapri Nine" },
-  { id: "me", rotate: -3, src: "/harinand-about.jpg", alt: "Harinand Kumar" },
+  { id: "me", rotate: -3, src: "/harinand-avatar.png", alt: "Harinand Kumar" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
