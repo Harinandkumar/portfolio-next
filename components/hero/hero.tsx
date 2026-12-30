@@ -11,11 +11,7 @@ export function Hero(): ReactNode {
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-8">
           <FadeIn className="flex flex-col gap-4">
             <p className="text-foreground text-[20px] leading-tight font-medium tracking-tight">
-              Hey
-              <span aria-hidden="true" className="mx-0.5">
-                👋
-              </span>
-              , I&rsquo;m Harinand
+              Hey, I&rsquo;m Harinand
             </p>
 
             <h1 className="text-foreground text-[2.5rem] leading-[1.05] font-medium tracking-tight lg:text-[3.65rem]">

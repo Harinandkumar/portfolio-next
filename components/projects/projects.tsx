@@ -159,8 +159,8 @@ export function Projects({
               My projects
             </h2>
             <p className="text-foreground/65 max-w-[33ch] text-[18px] leading-[1.45] tracking-tight sm:text-[20px]">
-              From playful experiments to thoughtful systems, a look at the work
-              I&rsquo;m proud to have shipped.
+              Eight products built end to end and deployed: mock tests, wish
+              cards, an exam platform, a gym desk.
             </p>
           </FadeIn>
         ) : null}
