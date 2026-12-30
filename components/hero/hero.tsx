@@ -14,9 +14,9 @@ export function Hero(): ReactNode {
               Hey, I&rsquo;m Harinand
             </p>
 
-            <h1 className="text-foreground text-[2.5rem] leading-[1.05] font-medium tracking-tight lg:text-[3.65rem]">
-              <span className="block whitespace-nowrap">Full-stack developer</span>
-              <span className="block whitespace-nowrap">&amp; problem solver</span>
+            <h1 className="text-foreground text-[2.15rem] leading-[1.05] font-medium tracking-tight sm:text-[2.5rem] lg:text-[3.65rem]">
+              <span className="block">Full-stack developer</span>
+              <span className="block">&amp; problem solver</span>
             </h1>
 
             <p className="text-foreground/65 max-w-[34ch] text-[22px] leading-[1.4] tracking-tight">
